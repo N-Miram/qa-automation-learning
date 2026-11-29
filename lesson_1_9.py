@@ -1,6 +1,5 @@
 from api_response import ApiResponse
 
-
 fast = ApiResponse(200, 350)
 slow = ApiResponse(500, 2000)
 
