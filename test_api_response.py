@@ -28,10 +28,10 @@ def test_check_status_passes(ok_resp):
 
 def test_check_status_fails():
     resp = ApiResponse(500, 350)
-    with pytest.raises(AssertionError):
+    with pytest.raises(AssertionError, match="получили 500"):
         resp.check_status(200) 
 
 
 def test_custom_limit_fails(ok_resp):
-    with pytest.raises(AssertionError):
+    with pytest.raises(AssertionError, match="лимит 300"):
         ok_resp.check_time(limit=300)
