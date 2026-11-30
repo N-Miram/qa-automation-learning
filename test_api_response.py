@@ -44,3 +44,16 @@ def test_custom_limit_fails(ok_resp):
 def test_slow_status_fails(slow_resp):
     with pytest.raises(AssertionError, match="получили 500"):
         slow_resp.check_status(200)
+
+
+@pytest.mark.parametrize("time_ms", [100, 500, 999])   
+def test_fast_response_passes(time_ms):                
+    resp = ApiResponse(200, time_ms)                   
+    resp.check_time()        
+
+
+@pytest.mark.parametrize("time_ms", [1500, 2000, 5000])
+def test_slow_response_fails_many(time_ms):
+    resp = ApiResponse(200, time_ms)
+    with pytest.raises(AssertionError):
+        resp.check_time()                            
