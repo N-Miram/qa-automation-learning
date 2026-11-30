@@ -8,6 +8,11 @@ def ok_resp():
     return ApiResponse(200, 350)
 
 
+@pytest.fixture
+def slow_resp():
+    return ApiResponse(500, 2000)
+
+
 def test_status_code_is_saved(ok_resp): 
     assert ok_resp.status_code == 200
 
@@ -16,10 +21,9 @@ def test_time_is_saved(ok_resp):
     assert ok_resp.time_ms == 350
 
 
-def test_slow_response_fails():
-    slow = ApiResponse(500, 2000)
-    with pytest.raises(AssertionError):
-        slow.check_time()
+def test_slow_response_fails(slow_resp):
+    with pytest.raises(AssertionError, match="2000ms"):
+        slow_resp.check_time()
 
 
 def test_check_status_passes(ok_resp):
@@ -35,3 +39,8 @@ def test_check_status_fails():
 def test_custom_limit_fails(ok_resp):
     with pytest.raises(AssertionError, match="лимит 300"):
         ok_resp.check_time(limit=300)
+
+
+def test_slow_status_fails(slow_resp):
+    with pytest.raises(AssertionError, match="получили 500"):
+        slow_resp.check_status(200)
