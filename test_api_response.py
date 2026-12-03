@@ -3,16 +3,6 @@ import pytest
 from api_response import ApiResponse
 
 
-@pytest.fixture              
-def ok_resp():               
-    return ApiResponse(200, 350)
-
-
-@pytest.fixture
-def slow_resp():
-    return ApiResponse(500, 2000)
-
-
 def test_status_code_is_saved(ok_resp): 
     assert ok_resp.status_code == 200
 
