@@ -11,3 +11,8 @@ def ok_resp():
 @pytest.fixture
 def slow_resp():
     return ApiResponse(500, 2000)
+
+
+@pytest.fixture
+def ok_dict():
+    return {"status_code": 200, "time_ms": 350}
