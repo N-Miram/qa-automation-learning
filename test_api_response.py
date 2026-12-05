@@ -54,3 +54,15 @@ def test_check_status_fails_many(status):
     resp = ApiResponse(status, 350)
     with pytest.raises(AssertionError, match="ожидали 200"):
         resp.check_status(200)
+
+
+@pytest.mark.parametrize(
+    "status, time_ms",
+    [(500, 100), (200, 2000)],
+    ids=["bad_status", "slow"]
+    )
+def test_bad_response_fails(status, time_ms):
+    resp = ApiResponse(status, time_ms)
+    with pytest.raises(AssertionError):
+        resp.check_status(200)
+        resp.check_time()
