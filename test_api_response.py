@@ -46,4 +46,11 @@ def test_fast_response_passes(time_ms):
 def test_slow_response_fails_many(time_ms):
     resp = ApiResponse(200, time_ms)
     with pytest.raises(AssertionError):
-        resp.check_time()                            
+        resp.check_time()   
+
+
+@pytest.mark.parametrize("status", [400, 404, 500, 503])
+def test_check_status_fails_many(status):
+    resp = ApiResponse(status, 350)
+    with pytest.raises(AssertionError, match="ожидали 200"):
+        resp.check_status(200)
