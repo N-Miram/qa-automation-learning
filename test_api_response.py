@@ -41,7 +41,7 @@ def test_fast_response_passes(time_ms):
     resp = ApiResponse(200, time_ms)                   
     resp.check_time()        
 
-
+@pytest.mark.slow
 @pytest.mark.parametrize("time_ms", [1500, 2000, 5000])
 def test_slow_response_fails_many(time_ms):
     resp = ApiResponse(200, time_ms)
@@ -61,7 +61,7 @@ def test_bad_status_fails():
     with pytest.raises(AssertionError):
         resp.check_status(200)
 
-
+@pytest.mark.slow
 def test_slow_ms_response_fails():
     resp = ApiResponse(200, 2000)
     with pytest.raises(AssertionError):
